@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Join Session | Screen Share Monitor</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body data-page="join">
+    <div class="page-shell">
+      <header class="topbar">
+        <h1>Join Screen Sharing Session</h1>
+        <a class="btn btn-secondary" href="/">Back to QR</a>
+      </header>
+
+      <main class="content">
+        <section class="surface join-surface">
+          <h2>Your Session Details</h2>
+          <div class="info-grid">
+            <p><strong>User ID:</strong> <span id="userIdText">Connecting...</span></p>
+            <p><strong>Device:</strong> <span id="deviceText">Detecting...</span></p>
+            <p><strong>Status:</strong> <span id="shareStatusText">Not sharing</span></p>
+          </div>
+
+          <div class="row-actions">
+            <button id="startShareBtn" class="btn btn-large">Start Screen Sharing</button>
+            <button id="stopShareBtn" class="btn btn-secondary" disabled>Stop Sharing</button>
+          </div>
+
+          <p class="notice">
+            Sharing only starts after you click the button and allow browser permission.
+          </p>
+        </section>
+
+        <section class="surface preview-surface">
+          <h2>Local Preview</h2>
+          <video id="localPreviewVideo" autoplay muted playsinline></video>
+        </section>
+      </main>
+    </div>
+
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script>
+      if (!window.io) {
+        document.write('<script src="/socket.io/socket.io.js"><\/script>');
+      }
+    </script>
+    <script src="/script.js"></script>
+  </body>
+</html>

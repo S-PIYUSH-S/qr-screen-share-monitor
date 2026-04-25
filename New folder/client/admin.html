@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard | Screen Share Monitor</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body data-page="admin">
+    <div class="page-shell">
+      <header class="topbar">
+        <h1>Admin Dashboard</h1>
+        <div class="header-actions">
+          <a class="btn btn-secondary" href="/">Back to QR</a>
+          <span id="adminConnectionText" class="pill">Connecting...</span>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="surface admin-info">
+          <h2>Live Sessions</h2>
+          <p id="adminSummaryText">Waiting for users to join.</p>
+        </section>
+
+        <section id="streamsGrid" class="streams-grid"></section>
+      </main>
+    </div>
+
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script>
+      if (!window.io) {
+        document.write('<script src="/socket.io/socket.io.js"><\/script>');
+      }
+    </script>
+    <script src="/script.js"></script>
+  </body>
+</html>

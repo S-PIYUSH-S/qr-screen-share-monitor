@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Session QR | Screen Share Monitor</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body data-page="home">
+    <div class="page-shell">
+      <header class="topbar">
+        <h1>Screen Share Session</h1>
+        <a class="btn btn-secondary" href="/admin">Open Admin Dashboard</a>
+      </header>
+
+      <main class="content home-layout">
+        <section class="surface qr-surface">
+          <h2>Join Session</h2>
+          <p>Scan this QR to open the user join page.</p>
+          <div class="qr-wrap">
+            <img id="sessionQrImage" alt="Session QR Code" />
+          </div>
+          <p id="joinUrlText" class="small-text"></p>
+          <div class="row-actions">
+            <button id="refreshQrBtn" class="btn">Refresh QR</button>
+            <button id="copyJoinUrlBtn" class="btn btn-secondary">Copy Join URL</button>
+          </div>
+        </section>
+
+        <section class="surface info-surface">
+          <h2>How it works</h2>
+          <ol>
+            <li>Open admin dashboard from this page.</li>
+            <li>Users scan the QR and join.</li>
+            <li>Users click Start Screen Sharing and grant permission.</li>
+            <li>Admin receives each live stream in a grid.</li>
+          </ol>
+          <a class="btn" href="/join">Open Join Page Directly</a>
+        </section>
+      </main>
+    </div>
+
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script>
+      if (!window.io) {
+        document.write('<script src="/socket.io/socket.io.js"><\/script>');
+      }
+    </script>
+    <script src="/script.js"></script>
+  </body>
+</html>

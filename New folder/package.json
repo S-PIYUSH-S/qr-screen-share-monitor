@@ -1,0 +1,27 @@
+{
+  "name": "qr-based-screen-sharing-monitor",
+  "version": "1.0.0",
+  "description": "QR-based multi-user screen sharing and monitoring system with explicit permission flow.",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "nodemon server/server.js"
+  },
+  "keywords": [
+    "webrtc",
+    "socket.io",
+    "screen-sharing",
+    "qr-code",
+    "monitoring"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2",
+    "qrcode": "^1.5.3",
+    "socket.io": "^4.7.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}
